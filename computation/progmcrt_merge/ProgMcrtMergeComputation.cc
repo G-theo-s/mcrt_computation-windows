@@ -173,7 +173,12 @@ ProgMcrtMergeComputation::onStart()
     {
         mGlobalNodeInfo.setMergeHostName(mcrt_dataio::MiscUtil::getHostName());
         mGlobalNodeInfo.setMergeClockDeltaSvrPort(20202); // hard coded port number
+#ifdef _WIN32
+        // "@name": a socket file in %TEMP% (see mcrt_dataio sock_platform::unixSocketPath)
+        mGlobalNodeInfo.setMergeClockDeltaSvrPath("@progmcrt_merge.ipc");
+#else
         mGlobalNodeInfo.setMergeClockDeltaSvrPath("/tmp/progmcrt_merge.ipc");
+#endif
         mGlobalNodeInfo.setMergeMcrtTotal(mNumMachines);
         mGlobalNodeInfo.setMergeCpuTotal(mcrt_dataio::SysUsage::getCpuTotal());
         mGlobalNodeInfo.setMergeMemTotal(mcrt_dataio::SysUsage::getMemTotal());
